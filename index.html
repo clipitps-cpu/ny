@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07090f" />
+  <title>2026 → 2027 · A Midnight Rewind</title>
+  <meta name="description" content="A cinematic New Year rewind, photo montage, love letter, and midnight countdown for 2027." />
+
+  <!-- Preconnect & Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Atmospheric Canvas Layers (Starfield, Bokeh, Fireworks & Confetti) -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div id="lanternLayer" class="lantern-layer" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       OPENING CINEMA CURTAIN / SPLASH (MAGAZINE POSTER COVER)
+  ========================================================== -->
+  <div id="splashCurtain" class="splash" role="dialog" aria-modal="true" aria-label="Opening welcome">
+    <div class="splash-backdrop" id="splashBackdrop" aria-hidden="true"></div>
+    <div class="splash-backdrop-shade" aria-hidden="true"></div>
+    <div class="splash-halo" aria-hidden="true"></div>
+    <div class="splash-sparkles" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="splash-poster">
+      <span class="crop-mark tl"></span>
+      <span class="crop-mark tr"></span>
+      <span class="crop-mark bl"></span>
+      <span class="crop-mark br"></span>
+
+      <!-- Poster Visual Column (Her Best Cover Photo + Tilted Accent Polaroids) -->
+      <div class="splash-visual">
+        <div class="splash-polaroid p-left" aria-hidden="true">
+          <img id="splashAccent1" src="assets/photos/WhatsApp Image 2026-08-02 at 00.17.22 (1).jpeg" alt="" />
+          <span class="mini-cap">Us ☂️</span>
+        </div>
+
+        <div class="splash-cover-frame">
+          <div class="cover-glow-ring" aria-hidden="true"></div>
+          <img id="splashCoverImg" src="assets/photos/WhatsApp Image 2026-12-31 at 17.44.05 (1).jpeg" alt="Sarita" />
+          <div class="cover-overlay-grad" aria-hidden="true"></div>
+          <div class="cover-film-top mono">
+            <span class="rec-dot"></span>
+            <span>PREMIERE · 2027</span>
+          </div>
+          <div class="cover-film-bottom">
+            <span class="cover-cap-label mono" id="splashCoverCaption">Chunu · Tuiki · Buri</span>
+          </div>
+        </div>
+
+        <div class="splash-polaroid p-right" aria-hidden="true">
+          <img id="splashAccent2" src="assets/photos/WhatsApp Image 2026-12-31 at 17.44.03 (2).jpeg" alt="" />
+          <span class="mini-cap">Iconic ✦</span>
+        </div>
+      </div>
+
+      <!-- Poster Typography Column -->
+      <div class="splash-copy">
+        <p id="splashEyebrow" class="eyebrow mono">From Timro Bura Pawan · January 1, 2027</p>
+        <div class="splash-year-pair mono" aria-hidden="true">
+          <span id="splashYearFrom">2026</span>
+          <span class="gold-line"></span>
+          <span id="splashYearTo">2027</span>
+        </div>
+        <h1 id="splashTitle" class="splash-title">Sarita, Happy New Year ✨</h1>
+        <p id="splashSubtitle" class="splash-subtitle">
+          Abo herda herdai 2027 v lagi halyo, mero buri 💕 Distance jatti v hos, mero maya ra feelings hamesha timro saath ma xa.
+        </p>
+
+        <div class="splash-dedication">
+          <span>Starring</span>
+          <strong id="splashHerName">Sarita</strong>
+          <span class="ded-sep">·</span>
+          <span class="ded-role mono">FOREVER</span>
+        </div>
+
+        <div class="splash-cta-stack">
+          <button id="beginBtn" class="btn btn-gold btn-lg btn-shimmer" type="button">
+            <span id="splashBtnText">Begin Our Rewind</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+
+          <p class="splash-music-chip mono" id="splashMusicHint">
+            <span class="chip-dot"></span>
+            <span>♪ Ranga — Rockheads · Tap to play</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DESKTOP TOP NAVIGATION
+  ========================================================== -->
+  <header class="top-nav" id="topNav">
+    <a href="#top" class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-text mono" id="brandLabel">2026 → 2027</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#rewind">Rewind</a>
+      <a href="#montage">Montage</a>
+      <a href="#reasons">Reasons</a>
+      <a href="#letter">Letter</a>
+      <a href="#wishes">2027</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="navCelebrateBtn" class="icon-btn" type="button" title="Light fireworks" aria-label="Light fireworks">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+        </svg>
+      </button>
+      <button id="editToggleBtn" class="icon-btn edit-trigger" type="button" title="Customize & Edit (E)" aria-label="Open edit mode">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN EXPERIENCE
+  ========================================================== -->
+  <main id="top" class="page-main">
+
+    <!-- HERO & LIVE 2027 COUNTDOWN -->
+    <section class="hero-section" id="countdown" aria-label="Midnight Countdown">
+      <div class="hero-inner reveal">
+        <p class="eyebrow mono" id="heroEyebrow">Our 2026 → 2027 Premiere</p>
+        <h2 class="hero-title" id="heroHeadline">With Every Midnight, Still You</h2>
+        <p class="hero-subtitle" id="heroSubtitle">
+          A rewind of the year we lived, and a quiet wish for every tomorrow waiting for us in 2027.
+        </p>
+
+        <!-- Countdown Card -->
+        <div class="countdown-shell glass-card" id="countdownShell">
+          <div class="countdown-meta mono">
+            <span id="countdownStatus">COUNTING DOWN TO MIDNIGHT</span>
+            <span class="dot-sep">·</span>
+            <span id="countdownTargetLabel">JAN 01, 2027</span>
+          </div>
+
+          <div class="countdown-grid" id="countdownGrid" role="timer" aria-live="polite">
+            <div class="cd-cell">
+              <span class="cd-num" id="cdDays">00</span>
+              <span class="cd-label mono">DAYS</span>
+            </div>
+            <span class="cd-colon" aria-hidden="true">:</span>
+            <div class="cd-cell">
+              <span class="cd-num" id="cdHours">00</span>
+              <span class="cd-label mono">HRS</span>
+            </div>
+            <span class="cd-colon" aria-hidden="true">:</span>
+            <div class="cd-cell">
+              <span class="cd-num" id="cdMins">00</span>
+              <span class="cd-label mono">MIN</span>
+            </div>
+            <span class="cd-colon" aria-hidden="true">:</span>
+            <div class="cd-cell">
+              <span class="cd-num" id="cdSecs">00</span>
+              <span class="cd-label mono">SEC</span>
+            </div>
+          </div>
+
+          <div class="celebration-banner hidden" id="celebrationBanner">
+            <span class="sparkle-badge mono">✦ IT'S MIDNIGHT ✦</span>
+            <p class="cel-line">
+              Happy New Year <span id="celYear">2027</span>, <strong id="celHerName">My Love</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-cta-row">
+          <button id="openStoryHeroBtn" class="btn btn-gold" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z"></path>
+            </svg>
+            <span>Watch 2026 Rewind</span>
+          </button>
+          <button id="heroFireworksBtn" class="btn btn-glass" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"></path>
+            </svg>
+            <span>Light the Sky</span>
+          </button>
+        </div>
+
+        <div class="days-counter mono" id="togetherCounter"></div>
+      </div>
+
+      <a href="#rewind" class="scroll-cue mono" aria-label="Scroll to Rewind">
+        <span>SCROLL</span>
+        <span class="scroll-stem"></span>
+      </a>
+    </section>
+
+    <!-- SECTION 2: 2026 WRAPPED / STORY REWIND -->
+    <section class="section" id="rewind">
+      <div class="section-head reveal">
+        <p class="eyebrow mono">ACT I · WRAPPED</p>
+        <h2 class="section-title">2026 in Chapters</h2>
+        <p class="section-desc">
+          Swipe through our highlights, or open the full-screen story experience like a midnight premiere.
+        </p>
+      </div>
+
+      <!-- Animated Stat Strip -->
+      <div class="stats-grid reveal" id="statsGrid"></div>
+
+      <!-- Inline Story Preview Carousel -->
+      <div class="story-teaser-wrap reveal">
+        <div class="story-teaser-head">
+          <span class="mono muted-tag" id="teaserFrameTag">CHAPTER 01 / 07</span>
+          <button id="openFullStoryBtn" class="btn btn-gold-outline btn-sm" type="button">
+            <span>Full-Screen Story</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="story-cards-row" id="storyCardsRow"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CINEMATIC PHOTO MONTAGE -->
+    <section class="section" id="montage">
+      <div class="section-head reveal">
+        <p class="eyebrow mono">ACT II · THE REEL</p>
+        <h2 class="section-title">Frames I Want to Keep Forever</h2>
+        <p class="section-desc">
+          Press play for a slow Ken Burns cinema montage, or browse every frame in our scrapbook grid.
+        </p>
+      </div>
+
+      <div class="segmented-toggle reveal" role="tablist" aria-label="Montage view mode">
+        <button id="tabReel" class="seg-btn active" type="button" role="tab" aria-selected="true">Cinema Reel</button>
+        <button id="tabGrid" class="seg-btn" type="button" role="tab" aria-selected="false">Polaroid Grid</button>
+      </div>
+
+      <!-- Cinema Reel Player -->
+      <div id="reelView" class="reel-shell glass-card reveal">
+        <div class="reel-viewport" id="reelViewport">
+          <div id="reelSlides" class="reel-slides"></div>
+          <div class="reel-gradient" aria-hidden="true"></div>
+
+          <div class="reel-top-bar mono">
+            <span id="reelFrameMeta">REEL 01 / 05</span>
+            <span id="reelLocationMeta">Under the Night Sky</span>
+          </div>
+
+          <div class="reel-caption-bar">
+            <p class="reel-date mono" id="reelDate">Jan 2026</p>
+            <h3 class="reel-title" id="reelTitle">Where the Spark Started</h3>
+            <p class="reel-caption" id="reelCaption"></p>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="reel-progress-track" aria-hidden="true">
+            <div class="reel-progress-fill" id="reelProgressFill"></div>
+          </div>
+        </div>
+
+        <div class="reel-controls">
+          <div class="reel-ctrl-left">
+            <button id="reelPrevBtn" class="icon-btn-round" type="button" aria-label="Previous photo">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button id="reelPlayBtn" class="btn-play-round" type="button" aria-label="Play or pause montage">
+              <svg id="reelPlayIcon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+            </button>
+            <button id="reelNextBtn" class="icon-btn-round" type="button" aria-label="Next photo">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+
+          <div class="reel-ctrl-right">
+            <button id="reelLikeBtn" class="icon-btn-round" type="button" aria-label="Send a heart" title="Favorite frame">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              </svg>
+            </button>
+            <button id="reelZoomBtn" class="icon-btn-round" type="button" aria-label="Open photo fullscreen" title="Expand">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="reel-filmstrip" id="reelFilmstrip" aria-label="Choose a frame"></div>
+      </div>
+
+      <!-- Polaroid Grid View -->
+      <div id="gridView" class="polaroid-grid hidden reveal" aria-label="Photo gallery grid"></div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE REASONS FLIP CARDS -->
+    <section class="section" id="reasons">
+      <div class="section-head reveal">
+        <p class="eyebrow mono">ACT III · LITTLE TRUTHS</p>
+        <h2 class="section-title">Reasons I Fell Even Harder in 2026</h2>
+        <p class="section-desc">
+          Tap any golden card to flip it open. There are more than these — this is just where I stopped counting.
+        </p>
+      </div>
+
+      <div class="reasons-toolbar reveal">
+        <span class="mono muted-tag" id="flipCounter">0 / 8 revealed</span>
+        <div class="reasons-btns">
+          <button id="shuffleCardsBtn" class="btn btn-glass btn-sm" type="button">Shuffle</button>
+          <button id="revealAllBtn" class="btn btn-gold-outline btn-sm" type="button">Reveal All</button>
+        </div>
+      </div>
+
+      <div class="flip-grid reveal" id="flipGrid"></div>
+    </section>
+
+    <!-- SECTION 5: MIDNIGHT LOVE LETTER -->
+    <section class="section" id="letter">
+      <div class="section-head reveal">
+        <p class="eyebrow mono">ACT IV · PRIVATE NOTE</p>
+        <h2 class="section-title">A Letter for Midnight</h2>
+        <p class="section-desc">
+          Break the wax seal whenever you're ready.
+        </p>
+      </div>
+
+      <div class="letter-stage reveal">
+        <!-- Sealed Envelope -->
+        <div class="envelope-wrap" id="envelopeWrap">
+          <div class="envelope" id="envelopeCard">
+            <div class="env-flap"></div>
+            <div class="env-body">
+              <p class="env-meta mono" id="envMeta">JANUARY 1, 2027</p>
+              <h3 class="env-title" id="envTitle">A Letter for the New Year</h3>
+              <p class="env-sub" id="envSub">Sealed with every thank-you from 2026</p>
+              <button id="openLetterBtn" class="wax-seal" type="button" aria-label="Break wax seal and open letter">
+                <span class="seal-ring">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                </span>
+              </button>
+              <p class="env-cta mono" id="sealLabel">Tap the seal · Open at Midnight</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Open Stationery Letter -->
+        <article class="letter-paper hidden" id="letterPaper" aria-live="polite">
+          <div class="paper-border">
+            <div class="paper-top">
+              <span class="mono paper-date" id="letterDateLine"></span>
+              <button id="closeLetterBtn" class="btn-link mono" type="button">Refold Letter</button>
+            </div>
+            <p class="letter-salutation" id="letterSalutation"></p>
+            <div class="letter-body" id="letterBody"></div>
+            <div class="letter-signoff">
+              <p class="closing-line" id="letterClosing"></p>
+              <p class="signature" id="letterSignature"></p>
+              <p class="postscript" id="letterPostscript"></p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 6: 2027 WISHES & FLOATING LANTERNS -->
+    <section class="section section-finale" id="wishes">
+      <div class="section-head reveal">
+        <p class="eyebrow mono">EPILOGUE · 2027</p>
+        <h2 class="section-title" id="wishesTitle">Our 2027 Bucket List</h2>
+        <p class="section-desc" id="wishesSubtitle">
+          Tap any promise below to lock it in with a golden star.
+        </p>
+      </div>
+
+      <div class="wishes-grid reveal" id="wishesGrid"></div>
+
+      <!-- Make a Wish Lantern Card -->
+      <div class="lantern-card glass-card reveal">
+        <span class="eyebrow mono">MAKE A WISH</span>
+        <h3 class="lantern-heading">Send a Lantern into 2027</h3>
+        <p class="lantern-sub">
+          Write down one dream, feeling, or promise for the new year — then release it into the midnight sky.
+        </p>
+
+        <form id="lanternForm" class="lantern-form">
+          <input
+            id="lanternInput"
+            type="text"
+            maxlength="90"
+            placeholder="My wish for us in 2027..."
+            autocomplete="off"
+          />
+          <button class="btn btn-gold" type="submit">
+            <span>Release Lantern</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 19V5M5 12l7-7 7 7"/>
+            </svg>
+          </button>
+        </form>
+
+        <div class="released-wishes" id="releasedWishes"></div>
+      </div>
+
+      <!-- Grand Finale -->
+      <div class="finale-cta reveal">
+        <p class="finale-quote">
+          “Josori baji juji, maya gri, maaf gri 2026 sakayem — tessori nei 2027 ra airahane sab saal sangai katum, mero buri 💕”
+        </p>
+        <button id="finaleBtn" class="btn btn-gold btn-lg" type="button">
+          <span>Celebrate Midnight Together</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="mono">
+      Made with love for <span id="footerHerName">My Love</span> · <span id="footerYear">2026 → 2027</span>
+    </p>
+  </footer>
+
+  <!-- =========================================================
+       FLOATING MUSIC PLAYER PILL
+  ========================================================== -->
+  <div class="music-pill" id="musicPill">
+    <button id="musicToggleBtn" class="music-disc-btn" type="button" aria-label="Play or pause music">
+      <span class="vinyl-disc" id="vinylDisc">
+        <span class="vinyl-center"></span>
+      </span>
+    </button>
+    <div class="music-info" id="musicExpandTrigger">
+      <span class="music-title" id="musicTitleDisplay">Midnight With You</span>
+      <span class="music-artist" id="musicArtistDisplay">Tap to play · Ambient Chimes</span>
+    </div>
+    <div class="eq-bars" id="eqBars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <button id="musicVolBtn" class="icon-btn-tiny" type="button" aria-label="Mute or unmute audio" title="Mute">
+      <svg id="volIconOn" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6 9H2v6h4l5 4V5Z"></path>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      </svg>
+      <svg id="volIconOff" class="hidden" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6 9H2v6h4l5 4V5Z"></path>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- MOBILE BOTTOM DOCK -->
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a href="#countdown" class="dock-item active" data-section="countdown">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>Now</span>
+    </a>
+    <a href="#rewind" class="dock-item" data-section="rewind">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+      <span>Rewind</span>
+    </a>
+    <a href="#montage" class="dock-item" data-section="montage">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+      <span>Reel</span>
+    </a>
+    <a href="#reasons" class="dock-item" data-section="reasons">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      <span>Reasons</span>
+    </a>
+    <a href="#letter" class="dock-item" data-section="letter">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      <span>Letter</span>
+    </a>
+  </nav>
+
+  <!-- Subtle Floating Edit Trigger for Mobile -->
+  <button id="mobileEditFab" class="mobile-edit-fab edit-trigger" type="button" aria-label="Edit website">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20h9"></path>
+      <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
+    </svg>
+  </button>
+
+  <!-- =========================================================
+       FULL-SCREEN "2026 WRAPPED" STORY MODAL
+  ========================================================== -->
+  <div id="storyModal" class="story-modal hidden" role="dialog" aria-modal="true" aria-label="2026 Wrapped Story">
+    <div class="story-modal-inner" id="storyStage">
+      <div class="story-progress-bars" id="storyProgressBars"></div>
+
+      <div class="story-topbar">
+        <div class="story-brand mono">
+          <span class="brand-dot"></span>
+          <span id="storyModalTag">2026 REWIND</span>
+        </div>
+        <div class="story-top-actions">
+          <button id="storyPauseBtn" class="story-icon-btn" type="button" aria-label="Pause story">
+            <svg id="storyPauseIcon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <button id="storyCloseBtn" class="story-icon-btn" type="button" aria-label="Close story">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="storySlideContent" class="story-slide-content"></div>
+
+      <!-- Tap Zones for Mobile Navigation -->
+      <button class="story-tap-zone left" id="storyPrevZone" type="button" aria-label="Previous slide"></button>
+      <button class="story-tap-zone right" id="storyNextZone" type="button" aria-label="Next slide"></button>
+
+      <div class="story-bottom-hint mono">Tap left/right or swipe · Hold to pause</div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PHOTO LIGHTBOX MODAL
+  ========================================================== -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button id="lbClose" class="lightbox-close" type="button" aria-label="Close photo">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <button id="lbPrev" class="lightbox-nav prev" type="button" aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <figure class="lightbox-figure">
+      <img id="lbImg" src="" alt="" />
+      <figcaption class="lightbox-caption">
+        <span class="mono" id="lbMeta"></span>
+        <h4 id="lbTitle"></h4>
+        <p id="lbText"></p>
+      </figcaption>
+    </figure>
+    <button id="lbNext" class="lightbox-nav next" type="button" aria-label="Next photo">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       IN-BROWSER EDIT MODE DRAWER
+  ========================================================== -->
+  <div id="editBackdrop" class="edit-backdrop hidden"></div>
+  <aside id="editDrawer" class="edit-drawer hidden" role="dialog" aria-modal="true" aria-label="Customize website">
+    <div class="edit-header">
+      <div>
+        <span class="eyebrow mono">STUDIO MODE</span>
+        <h3>Customize Your Rewind</h3>
+      </div>
+      <button id="editCloseBtn" class="icon-btn-round" type="button" aria-label="Close editor">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="edit-tabs" role="tablist">
+      <button class="edit-tab active" data-etab="basics" type="button">Basics</button>
+      <button class="edit-tab" data-etab="photos" type="button">Photos</button>
+      <button class="edit-tab" data-etab="stories" type="button">Rewind</button>
+      <button class="edit-tab" data-etab="reasons" type="button">Reasons</button>
+      <button class="edit-tab" data-etab="letter" type="button">Letter</button>
+      <button class="edit-tab" data-etab="export" type="button">Save</button>
+    </div>
+
+    <div class="edit-body" id="editBody"></div>
+
+    <div class="edit-footer">
+      <span class="edit-saved-indicator mono" id="editSavedStatus">Auto-saved locally</span>
+      <button id="editDoneBtn" class="btn btn-gold btn-sm" type="button">Done & Preview</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Hidden Audio Element -->
+  <audio id="bgAudio" preload="auto" loop></audio>
+
+  <script src="config.js"></script>
+  <script src="fireworks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
